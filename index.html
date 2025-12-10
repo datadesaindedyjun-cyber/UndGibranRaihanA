@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Khitanan Digital - Gibran & Raihan</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Great Vibes for elegant script font (Penting untuk desain undangan) -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Load Inter font (untuk teks reguler) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom font family for script/names */
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+        /* Inter for body text */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3e8; /* Latar belakang krem/gading yang lembut */
+        }
+        /* Custom card style */
+        .invitation-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            max-width: 42rem; /* Maksimal lebar untuk keterbacaan */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4">
+
+    <!-- Main Invitation Container -->
+    <div class="invitation-card w-full mx-auto my-8 p-6 sm:p-10 rounded-xl">
+
+        <!-- NEW: 0. Guest Name Display (Dynamic based on URL) -->
+        <section id="guest-display-section" class="text-center mb-8 p-4 bg-amber-50 rounded-lg border border-amber-200">
+            <p class="text-xl text-gray-700">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <h2 id="invited-guest-name" class="text-3xl sm:text-4xl font-bold text-amber-800 mt-2 font-script">Tamu Undangan</h2>
+        </section>
+        
+        <!-- NEW: 0. Link Generator (Shown if no name in URL) -->
+        <section id="link-generator-section" class="mb-10 p-6 bg-blue-50 rounded-xl border border-blue-200 hidden">
+            <h3 class="text-2xl font-semibold text-blue-800 mb-4 text-center">WALIMATUL KHITAN ~ GIBRAN & RAIHAN</h3>
+            <div class="mb-4">
+                <label for="invite-name-input" class="block text-gray-700 font-medium mb-2">Masukkan Nama Tamu:</label>
+                <input type="text" id="invite-name-input" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" placeholder="Contoh: Keluarga Bapak Syaiful" required>
+            </div>
+            <button id="generate-link-btn" class="w-full py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition duration-300 transform hover:scale-[1.01] shadow-lg">
+                Generate Link
+            </button>
+            <div id="generated-link-container" class="mt-4 hidden p-3 bg-white border rounded-lg break-words">
+                <p class="text-sm font-medium text-gray-700 mb-2">Link Siap Dibagikan:</p>
+                <p id="generated-link-display" class="text-blue-700 text-xs sm:text-sm cursor-pointer hover:underline"></p>
+                <button id="copy-link-btn" class="mt-3 px-4 py-2 bg-green-500 text-white text-sm font-semibold rounded-lg hover:bg-green-600 transition duration-300">
+                    Salin Link
+                </button>
+                <div id="link-copy-message" class="text-sm text-green-600 mt-2 hidden">Link tersalin!</div>
+            </div>
+        </section>
+
+
+        <!-- 1. Hero Section -->
+        <section class="text-center mb-10">
+            <h2 class="text-xl sm:text-2xl text-gray-700 mb-2">Dengan memohon Rahmat dan Ridho Allah SWT, Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara Khitanan putra kami:</h2>
+            <p class="text-2xl sm:text-4xl font-script text-green-700 mt-6 mb-4">Dua Putra Tercinta</p>
+            
+            <!-- Nama Anak 1 -->
+            <h1 class="text-4xl sm:text-6xl font-script text-amber-700 leading-tight">Muhammad Gibran Sanudin</h1>
+            <!-- Nama Anak 2 -->
+            <h1 class="text-4xl sm:text-6xl font-script text-amber-700 leading-tight mt-2">Muhammad Raihan Sanudin</h1>
+
+            <p class="text-lg sm:text-xl text-gray-600 mt-4">Putra dari Bapak Saripudin, S.Pd & Ibu Inda Susanti, S.Pd</p>
+        </section>
+
+        <!-- 2. Countdown Timer -->
+        <section class="text-center mb-10 p-6 bg-green-50 rounded-lg border border-green-200">
+            <h3 class="text-2xl font-semibold text-green-800 mb-4">Hitung Mundur Acara</h3>
+            <div id="countdown" class="flex justify-center space-x-2 sm:space-x-4 text-2xl sm:text-4xl font-bold text-gray-800">
+                <!-- Countdown akan diisi oleh JS -->
+                <div class="p-2 bg-white rounded-lg shadow-md"><span id="days">00</span><span class="block text-sm font-medium mt-1 text-gray-500">Hari</span></div>
+                <div class="p-2 bg-white rounded-lg shadow-md"><span id="hours">00</span><span class="block text-sm font-medium mt-1 text-gray-500">Jam</span></div>
+                <div class="p-2 bg-white rounded-lg shadow-md"><span id="minutes">00</span><span class="block text-sm font-medium mt-1 text-gray-500">Menit</span></div>
+                <div class="p-2 bg-white rounded-lg shadow-md"><span id="seconds">00</span><span class="block text-sm font-medium mt-1 text-gray-500">Detik</span></div>
+            </div>
+            <p class="text-sm mt-3 text-gray-500">Menuju tanggal acara.</p>
+        </section>
+
+        <!-- 3. Event Details -->
+        <section class="mb-10 text-center">
+            <h3 class="text-3xl font-script text-amber-700 mb-6 border-b pb-2">Waktu & Lokasi Acara</h3>
+            
+            <div class="flex flex-col sm:flex-row justify-around space-y-6 sm:space-y-0 sm:space-x-6">
+                
+                <!-- Tanggal & Waktu -->
+                <div class="w-full p-6 bg-blue-50 rounded-xl shadow-lg border-l-4 border-blue-400">
+                    <!-- Icon Kalender -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto text-blue-600 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <p class="text-sm font-medium text-gray-500">Tanggal</p>
+                    <p id="event-date-time" class="text-2xl font-bold text-gray-800 mt-1">SABTU, 13 DESEMBER 2025</p>
+                    <p class="text-lg text-gray-700 mt-2">Pukul: 10.00 WIB s/d selesai</p>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="w-full p-6 bg-green-50 rounded-xl shadow-lg border-l-4 border-green-400">
+                    <!-- Icon Lokasi -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto text-green-600 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <p class="text-sm font-medium text-gray-500">Lokasi</p>
+                    <p id="event-location" class="text-xl font-bold text-gray-800 mt-1">Kediaman Keluarga</p>
+                    <p class="text-md text-gray-700 mt-2">Jl. Utama RT 02 RW 04 Kec. Langgam</p>
+                    <button id="copy-address-btn" class="mt-4 px-4 py-2 bg-amber-600 text-white font-semibold rounded-lg hover:bg-amber-700 transition duration-300 transform hover:scale-105 shadow-md">
+                        Salin Alamat
+                    </button>
+                    <div id="copy-message" class="text-sm text-green-600 mt-2 hidden">Alamat tersalin!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Ayat Al-Qur'an / Pesan Khusus -->
+        <section class="mb-10 p-6 bg-gray-50 rounded-xl border border-gray-200">
+            <h3 class="text-2xl font-script text-gray-800 mb-4">Pesan Kami</h3>
+            <p class="text-lg italic text-gray-600 leading-relaxed">
+                "Sesungguhnya setiap hamba yang melaksanakan khitanan (sunat) adalah bentuk pengabdian kepada Allah SWT dan mengikuti Sunnah Rasulullah SAW."
+            </p>
+            <p class="text-sm text-right mt-3 text-gray-500">- Keluarga Besar Gibran & Raihan -</p>
+        </section>
+
+        <!-- 5. Gallery (Foto Anak-anak) -->
+        <section class="mb-10 text-center">
+            <h3 class="text-3xl font-script text-amber-700 mb-6 border-b pb-2">Galeri Foto Gibran & Raihan</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                
+                <!-- Foto Putra 1 -->
+                <div class="aspect-square bg-gray-200 rounded-lg flex items-center justify-center text-gray-500 text-sm overflow-hidden">
+                    <!-- Foto 1 - Muhammad Gibran Sanudin -->
+                    <img src="https://i.imgur.com/DL5iw8g.jpeg" alt="Foto Gibran" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/84cc16/ffffff?text=FOTO+GIBRAN'">
+                </div>
+                
+                <!-- Foto Putra 2 -->
+                <div class="aspect-square bg-gray-200 rounded-lg flex items-center justify-center text-gray-500 text-sm overflow-hidden">
+                    <!-- Foto 2 - Muhammad Raihan Sanudin -->
+                    <img src="https://i.imgur.com/w9KUAb1.jpeg" alt="Foto Raihan" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/d97706/ffffff?text=FOTO+RAIHAN'">
+                </div>
+                
+                <!-- Foto Bersama -->
+                <div class="aspect-square bg-gray-200 rounded-lg flex items-center justify-center text-gray-500 text-sm overflow-hidden">
+                    <!-- Foto 3 - Bersama -->
+                    <img src="https://i.imgur.com/TZsC9Tl.jpeg" alt="Foto Bersama" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x400/10b981/ffffff?text=FOTO+BERSAMA'">
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. RSVP / Doa & Harapan (Simulated) -->
+        <section class="mb-10 p-6 bg-green-50 rounded-xl border border-green-300">
+            <h3 class="text-3xl font-script text-green-800 mb-6 text-center">Doa & Harapan</h3>
+            <form id="wishes-form">
+                <div class="mb-4">
+                    <label for="guest-name" class="block text-gray-700 font-medium mb-2">Nama Anda</label>
+                    <input type="text" id="guest-name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 transition duration-150" placeholder="Contoh: Ahmad & Keluarga" required>
+                </div>
+                <div class="mb-4">
+                    <label for="guest-wish" class="block text-gray-700 font-medium mb-2">Pesan & Doa</label>
+                    <textarea id="guest-wish" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 transition duration-150" placeholder="Semoga Gibran & Raihan menjadi anak yang sholeh dan berbakti..." required></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-700 transition duration-300 transform hover:scale-[1.01] shadow-lg">
+                    Kirim Ucapan (Simulasi)
+                </button>
+                <div id="form-message" class="mt-4 text-center text-green-700 font-semibold hidden">Terima kasih atas doa dan ucapannya!</div>
+            </form>
+
+            <div class="mt-8">
+                <h4 class="text-xl font-semibold text-gray-800 mb-4">Beberapa Ucapan:</h4>
+                <div id="wishes-list" class="space-y-4 max-h-60 overflow-y-auto p-3 bg-white rounded-lg border">
+                    <!-- Contoh Ucapan Awal -->
+                    <div class="p-3 border-b border-gray-100 last:border-b-0">
+                        <p class="font-medium text-green-600">Fatimah & Keluarga</p>
+                        <p class="text-gray-700 text-sm">Selamat untuk Gibran dan Raihan, semoga menjadi generasi penerus yang sholeh dan membanggakan!</p>
+                    </div>
+                    <div class="p-3 border-b border-gray-100 last:border-b-0">
+                        <p class="font-medium text-green-600">Paman Tono</p>
+                        <p class="text-gray-700 text-sm">Baarakallahu lakum. Semoga selalu dalam lindungan-Nya.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Footer -->
+        <footer class="text-center pt-8 border-t border-gray-200">
+            <p class="text-2xl font-script text-amber-700">Wassalamu'alaikum Warahmatullah</p>
+            <p class="text-sm text-gray-500 mt-2">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+            <p class="text-xs text-gray-400 mt-4">&copy; 2024 Undangan Khitanan Gibran & Raihan. Dibuat dengan cinta.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Functionality -->
+    <script>
+        // --- 1. Countdown Timer Logic ---
+        // Ganti tanggal ini dengan tanggal acara yang sebenarnya! (Format: Month Day, Year Hour:Minute:Second)
+        const eventDate = new Date("Dec 13, 2025 10:00:00").getTime(); // Tanggal baru: 13 Desember 2025
+
+        const countdownFunction = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            // Calculate times
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result
+            if (document.getElementById("days")) {
+                document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+                document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+            }
+
+            // If the countdown is finished
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                if (document.getElementById("countdown")) {
+                    document.getElementById("countdown").innerHTML = "<div class='text-2xl text-red-600'>Acara Sedang Berlangsung!</div>";
+                }
+            }
+        }, 1000);
+
+        // --- 2. Copy Address Logic ---
+        document.getElementById('copy-address-btn').addEventListener('click', function() {
+            const locationText = document.getElementById('event-location').innerText + ", " + 
+                                 document.getElementById('event-location').nextElementSibling.innerText;
+            
+            // Menggunakan document.execCommand('copy') untuk kompatibilitas yang lebih baik di iFrame
+            const textarea = document.createElement('textarea');
+            textarea.value = locationText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                const copyMessage = document.getElementById('copy-message');
+                if (successful) {
+                    copyMessage.innerText = 'Alamat tersalin!';
+                } else {
+                    copyMessage.innerText = 'Gagal menyalin. Silakan salin manual.';
+                }
+                copyMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    copyMessage.classList.add('hidden');
+                }, 3000);
+            } catch (err) {
+                console.error('Gagal menyalin teks: ', err);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        });
+
+        // --- 3. Simulated Wishes Form Submission ---
+        document.getElementById('wishes-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('guest-name').value;
+            const wish = document.getElementById('guest-wish').value;
+            const wishesList = document.getElementById('wishes-list');
+            const formMessage = document.getElementById('form-message');
+
+            if (name.trim() === '' || wish.trim() === '') {
+                // Di aplikasi nyata, tampilkan pesan error yang sesuai
+                console.error('Nama dan pesan wajib diisi.');
+                return;
+            }
+
+            // Buat elemen ucapan baru
+            const newWish = document.createElement('div');
+            // Menambahkan 'animate-pulse' untuk feedback visual bahwa pesan terkirim
+            newWish.className = 'p-3 border-b border-gray-100 last:border-b-0 bg-yellow-50 animate-pulse'; 
+            newWish.innerHTML = `
+                <p class="font-medium text-green-600">${name}</p>
+                <p class="text-gray-700 text-sm">${wish}</p>
+            `;
+
+            // Tambahkan ucapan baru ke bagian atas daftar
+            wishesList.prepend(newWish);
+            
+            // Hapus animasi setelah sedikit penundaan
+            setTimeout(() => {
+                newWish.classList.remove('animate-pulse');
+                newWish.classList.remove('bg-yellow-50');
+            }, 1000);
+
+            // Tampilkan pesan sukses dan bersihkan formulir
+            formMessage.classList.remove('hidden');
+            document.getElementById('wishes-form').reset();
+            
+            // Sembunyikan pesan sukses setelah 4 detik
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+            }, 4000);
+
+            // Catatan: Dalam aplikasi nyata, Anda harus mengirim data ini ke database (seperti Firestore) di sini.
+            console.log(`Pesan baru diterima: Dari ${name}, Pesan: ${wish}`);
+        });
+        
+        // --- 4. Guest Name & Link Generator Logic (New Feature) ---
+        const invitedGuestNameElement = document.getElementById('invited-guest-name');
+        const linkGeneratorSection = document.getElementById('link-generator-section');
+        const inviteNameInput = document.getElementById('invite-name-input');
+        const generateLinkBtn = document.getElementById('generate-link-btn');
+        const generatedLinkContainer = document.getElementById('generated-link-container');
+        const generatedLinkDisplay = document.getElementById('generated-link-display');
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const linkCopyMessage = document.getElementById('link-copy-message');
+
+        // Function to get query parameter
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // 4.1. Check for 'to' parameter on load
+        const guestName = getQueryParam('to');
+        if (guestName) {
+            // Display the guest name, decoding URI components and replacing '+' with space
+            invitedGuestNameElement.innerText = decodeURIComponent(guestName.replace(/\+/g, ' '));
+            // Hide the link generator
+            linkGeneratorSection.classList.add('hidden');
+        } else {
+            // Display general greeting and show the link generator
+            invitedGuestNameElement.innerText = 'Tamu Undangan';
+            linkGeneratorSection.classList.remove('hidden');
+        }
+
+        // 4.2. Link Generation Handler
+        generateLinkBtn.addEventListener('click', function() {
+            const name = inviteNameInput.value.trim();
+            if (name === '') {
+                console.error('Silakan masukkan nama tamu terlebih dahulu.');
+                return;
+            }
+
+            // Encode the name for use in the URL
+            const encodedName = encodeURIComponent(name);
+
+            // Construct the base URL (only protocol, domain, and path)
+            const baseUrl = window.location.origin + window.location.pathname;
+
+            // The final shareable link
+            const generatedLink = `${baseUrl}?to=${encodedName}`;
+
+            generatedLinkDisplay.innerText = generatedLink;
+            generatedLinkContainer.classList.remove('hidden');
+        });
+
+        // 4.3. Copy Link Handler
+        copyLinkBtn.addEventListener('click', function() {
+            const linkToCopy = generatedLinkDisplay.innerText;
+            
+            // Use document.execCommand('copy') for better iFrame compatibility
+            const textarea = document.createElement('textarea');
+            textarea.value = linkToCopy;
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    linkCopyMessage.innerText = 'Link tersalin!';
+                } else {
+                    linkCopyMessage.innerText = 'Gagal menyalin. Silakan salin manual.';
+                }
+                copyLinkMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    copyLinkMessage.classList.add('hidden');
+                }, 3000);
+            } catch (err) {
+                console.error('Gagal menyalin teks: ', err);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        });
+
+    </script>
+</body>
+</html>
